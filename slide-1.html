@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Kamus Digital Parenting - Slide 1</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-navy: #1a3a6b;
+        --primary-teal: #00bfa6;
+        --accent-gold: #ffc107;
+        --accent-coral: #ff6b6b;
+        --dark-bg: #0a1628;
+        --darker-bg: #060d1a;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background-color: var(--darker-bg);
+        font-family: "Plus Jakarta Sans", sans-serif;
+        overflow: hidden;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .slide-container {
+        width: 100vw;
+        height: 100vh;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(
+          135deg,
+          var(--dark-bg) 0%,
+          #0e1f3d 50%,
+          #0a1a30 100%
+        );
+      }
+      .nav-buttons {
+        position: fixed;
+        top: 50%;
+        left: 0;
+        width: 100%;
+        transform: translateY(-50%);
+        display: flex;
+        justify-content: flex-end;
+        padding: 0 40px;
+        z-index: 100;
+        pointer-events: none;
+      }
+      .nav-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(10px);
+        border: 2px solid var(--primary-teal);
+        color: var(--primary-teal);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        pointer-events: auto;
+        box-shadow: 0 4px 12px rgba(0, 191, 166, 0.2);
+      }
+      .nav-btn:hover {
+        background: var(--primary-teal);
+        color: white;
+        transform: scale(1.1);
+      }
+      .mesh-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        overflow: hidden;
+      }
+      .mesh-bg::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background:
+          radial-gradient(
+            ellipse at 20% 20%,
+            rgba(26, 58, 107, 0.25) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            ellipse at 80% 80%,
+            rgba(0, 191, 166, 0.15) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            ellipse at 50% 40%,
+            rgba(255, 193, 7, 0.08) 0%,
+            transparent 40%
+          );
+        animation: meshMove 20s ease-in-out infinite;
+      }
+      @keyframes meshMove {
+        0%,
+        100% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+        33% {
+          transform: translate(2%, 2%) rotate(1deg);
+        }
+        66% {
+          transform: translate(-1%, 1%) rotate(-1deg);
+        }
+      }
+      .grid-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image:
+          linear-gradient(rgba(0, 191, 166, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 191, 166, 0.03) 1px, transparent 1px);
+        background-size: 60px 60px;
+        z-index: 1;
+      }
+      .geo-element {
+        position: absolute;
+        z-index: 1;
+        opacity: 0.5;
+      }
+      .geo-circle-1 {
+        top: 8%;
+        right: 6%;
+        width: 320px;
+        height: 320px;
+        border: 2px solid var(--primary-teal);
+        border-radius: 50%;
+        animation: pulse 4s ease-in-out infinite;
+      }
+      .geo-circle-2 {
+        top: 11%;
+        right: 9%;
+        width: 270px;
+        height: 270px;
+        border: 1px solid var(--accent-gold);
+        border-radius: 50%;
+        animation: pulse 4s ease-in-out infinite 0.5s;
+      }
+      .geo-shield {
+        bottom: 12%;
+        right: 12%;
+        font-size: 180px;
+        color: rgba(0, 191, 166, 0.06);
+        animation: floatUp 6s ease-in-out infinite;
+      }
+      @keyframes floatUp {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+      }
+      .geo-line-1 {
+        bottom: 15%;
+        left: 5%;
+        width: 150px;
+        height: 2px;
+        background: linear-gradient(90deg, var(--accent-gold), transparent);
+      }
+      .geo-line-2 {
+        bottom: 18%;
+        left: 5%;
+        width: 100px;
+        height: 2px;
+        background: linear-gradient(90deg, var(--primary-teal), transparent);
+      }
+      .geo-dots {
+        bottom: 22%;
+        right: 5%;
+        display: grid;
+        grid-template-columns: repeat(5, 8px);
+        gap: 12px;
+      }
+      .geo-dots span {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        opacity: 0.4;
+        background: var(--primary-teal);
+      }
+      .geo-dots span:nth-child(odd) {
+        background: var(--accent-gold);
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.5;
+        }
+        50% {
+          transform: scale(1.02);
+          opacity: 0.7;
+        }
+      }
+      .corner-accent {
+        position: absolute;
+        z-index: 5;
+      }
+      .corner-accent.top-left {
+        top: 0;
+        left: 0;
+        width: 120px;
+        height: 120px;
+        border-top: 3px solid var(--primary-teal);
+        border-left: 3px solid var(--primary-teal);
+      }
+      .corner-accent.bottom-right {
+        bottom: 0;
+        right: 0;
+        width: 120px;
+        height: 120px;
+        border-bottom: 3px solid var(--accent-gold);
+        border-right: 3px solid var(--accent-gold);
+      }
+      .content-wrapper {
+        position: relative;
+        z-index: 10;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        padding: 50px 100px;
+      }
+      .header {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        animation: fadeInDown 0.8s ease-out;
+      }
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .header-badge {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 20px;
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 50px;
+      }
+      .header-badge i {
+        color: var(--accent-gold);
+        font-size: 14px;
+      }
+      .header-badge span {
+        font-family: "Outfit", sans-serif;
+        font-size: 13px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.7);
+        letter-spacing: 1px;
+      }
+      .main-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        padding-left: 40px;
+        padding-right: 40px;
+      }
+      .series-tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 20px;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 191, 166, 0.15),
+          rgba(255, 193, 7, 0.1)
+        );
+        border: 1px solid rgba(0, 191, 166, 0.3);
+        border-radius: 30px;
+        margin-bottom: 30px;
+        animation: fadeInUp 0.8s ease-out 0.2s both;
+      }
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .series-tag i {
+        color: var(--accent-gold);
+        font-size: 16px;
+      }
+      .series-tag span {
+        font-family: "Outfit", sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.9);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      .main-title {
+        font-family: "Outfit", sans-serif;
+        font-size: 80px;
+        font-weight: 900;
+        line-height: 1;
+        margin-bottom: 30px;
+        animation: fadeInUp 0.8s ease-out 0.4s both;
+      }
+      .main-title .line-1 {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .main-title .kamus-text {
+        color: white;
+        position: relative;
+      }
+      .main-title .kamus-text::after {
+        content: "";
+        position: absolute;
+        bottom: 8px;
+        left: 0;
+        width: 100%;
+        height: 8px;
+        background: var(--accent-gold);
+        z-index: -1;
+        transform: skewX(-5deg);
+      }
+      .main-title .line-2 {
+        color: var(--primary-teal);
+        text-shadow: 0 0 40px rgba(0, 191, 166, 0.5);
+      }
+      .main-title .line-3 {
+        color: white;
+        font-weight: 800;
+        letter-spacing: -2px;
+        font-size: 60px;
+      }
+      .subtitle-wrapper {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        animation: fadeInUp 0.8s ease-out 0.6s both;
+      }
+      .subtitle-line {
+        width: 60px;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          var(--accent-gold),
+          var(--primary-teal)
+        );
+        border-radius: 2px;
+      }
+      .subtitle {
+        font-family: "Outfit", sans-serif;
+        font-size: 22px;
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.7);
+        letter-spacing: 1px;
+      }
+      .subtitle strong {
+        color: white;
+        font-weight: 600;
+      }
+      .stats-bar {
+        display: flex;
+        gap: 50px;
+        margin-top: 50px;
+        animation: fadeInUp 0.8s ease-out 0.8s both;
+      }
+      .stat-item {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .stat-item .number {
+        font-family: "Outfit", sans-serif;
+        font-size: 32px;
+        font-weight: 700;
+        color: white;
+      }
+      .stat-item .number span {
+        color: var(--accent-gold);
+      }
+      .stat-item .label {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.5);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .source-badge {
+        margin-top: 20px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 16px;
+        background: rgba(255, 193, 7, 0.1);
+        border: 1px solid rgba(255, 193, 7, 0.3);
+        border-radius: 8px;
+        animation: fadeInUp 0.8s ease-out 1s both;
+      }
+      .source-badge i {
+        color: var(--accent-gold);
+        font-size: 14px;
+      }
+      .source-badge span {
+        font-size: 13px;
+        color: var(--accent-gold);
+        font-weight: 600;
+        letter-spacing: 0.5px;
+      }
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        animation: fadeIn 0.8s ease-out 1s both;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .footer-left {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+      .footer-text {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.4);
+        letter-spacing: 0.5px;
+      }
+      .footer-text i {
+        color: var(--primary-teal);
+        margin-right: 8px;
+      }
+      .page-indicator {
+        font-family: "Outfit", sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .page-indicator span {
+        color: var(--accent-gold);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="mesh-bg"></div>
+      <div class="grid-overlay"></div>
+      <div class="geo-element geo-circle-1"></div>
+      <div class="geo-element geo-circle-2"></div>
+      <div class="geo-element geo-shield">
+        <i class="fas fa-user-shield"></i>
+      </div>
+      <div class="geo-element geo-line-1"></div>
+      <div class="geo-element geo-line-2"></div>
+      <div class="geo-element geo-dots">
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="corner-accent top-left"></div>
+      <div class="corner-accent bottom-right"></div>
+
+      <div class="content-wrapper">
+        <div class="header">
+          <div class="header-badge">
+            <i class="fas fa-shield-halved"></i>
+            <span>Literasi Digital</span>
+          </div>
+        </div>
+
+        <div class="main-content">
+          <div class="series-tag">
+            <i class="fas fa-book-open"></i>
+            <span>We Are Connected Series</span>
+          </div>
+
+          <h1 class="main-title">
+            <div class="line-1">
+              <span class="kamus-text">KAMUS</span>
+            </div>
+            <div class="line-2">DIGITAL</div>
+            <div class="line-3">PARENTING.</div>
+          </h1>
+
+          <div class="subtitle-wrapper">
+            <div class="subtitle-line"></div>
+            <p class="subtitle">
+              Istilah <strong>Wajib Tahu</strong> Demi
+              <strong>Keamanan Siber</strong> Anak
+            </p>
+          </div>
+
+          <div class="stats-bar">
+            <div class="stat-item">
+              <div class="number">4<span>+</span></div>
+              <div class="label">Pilar Utama</div>
+            </div>
+            <div class="stat-item">
+              <div class="number">8<span>x</span></div>
+              <div class="label">Slide Materi</div>
+            </div>
+            <div class="stat-item">
+              <div class="number">100<span>%</span></div>
+              <div class="label">Untuk Anak</div>
+            </div>
+          </div>
+
+          <div class="source-badge">
+            <i class="fas fa-graduation-cap"></i>
+            <span>Materi We Are Connected — IT Al Azhar</span>
+          </div>
+        </div>
+
+        <div class="footer">
+          <div class="footer-left">
+            <span class="footer-text">
+              <i class="fas fa-school"></i>
+              Tim IT YPI Al Azhar
+            </span>
+          </div>
+          <div class="footer-right">
+            <span class="page-indicator">Slide <span>01</span> / 08</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="nav-btn nav-next" onclick="navigateToNext()">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+
+    <script>
+      const currentSlide = 1;
+      const totalSlides = 8;
+      function navigateToPrev() {
+        if (currentSlide > 1)
+          window.location.href = "slide-" + (currentSlide - 1) + ".html";
+      }
+      function navigateToNext() {
+        if (currentSlide < totalSlides)
+          window.location.href = "slide-" + (currentSlide + 1) + ".html";
+      }
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") navigateToPrev();
+        if (e.key === "ArrowRight") navigateToNext();
+      });
+    </script>
+  </body>
+</html>

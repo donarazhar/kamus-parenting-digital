@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1.0" name="viewport" />
+    <title>Penutup - Slide 8</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-navy: #1a3a6b;
+        --primary-teal: #00bfa6;
+        --accent-gold: #ffc107;
+        --dark-bg: #0a1628;
+        --darker-bg: #060d1a;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--darker-bg);
+        font-family: "Plus Jakarta Sans", sans-serif;
+        overflow: hidden;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .slide {
+        width: 100vw;
+        height: 100vh;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, var(--dark-bg), #0e1f3d, #0a1a30);
+      }
+      .nav-buttons {
+        position: fixed;
+        top: 50%;
+        left: 0;
+        width: 100%;
+        transform: translateY(-50%);
+        display: flex;
+        justify-content: flex-start;
+        padding: 0 40px;
+        z-index: 100;
+        pointer-events: none;
+      }
+      .nav-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(10px);
+        border: 2px solid var(--primary-teal);
+        color: var(--primary-teal);
+        cursor: pointer;
+        transition: all 0.3s;
+        pointer-events: auto;
+        box-shadow: 0 4px 12px rgba(0, 191, 166, 0.2);
+      }
+      .nav-btn:hover {
+        background: var(--primary-teal);
+        color: #fff;
+        transform: scale(1.1);
+      }
+      .mesh {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+      }
+      .mesh::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background:
+          radial-gradient(
+            ellipse at 20% 20%,
+            rgba(26, 58, 107, 0.25),
+            transparent 50%
+          ),
+          radial-gradient(
+            ellipse at 80% 80%,
+            rgba(0, 191, 166, 0.15),
+            transparent 50%
+          ),
+          radial-gradient(
+            ellipse at 50% 40%,
+            rgba(255, 193, 7, 0.08),
+            transparent 40%
+          );
+        animation: mm 20s ease-in-out infinite;
+      }
+      @keyframes mm {
+        0%,
+        100% {
+          transform: translate(0) rotate(0);
+        }
+        33% {
+          transform: translate(2%, 2%) rotate(1deg);
+        }
+        66% {
+          transform: translate(-1%, 1%) rotate(-1deg);
+        }
+      }
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(0, 191, 166, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 191, 166, 0.03) 1px, transparent 1px);
+        background-size: 60px 60px;
+        z-index: 1;
+      }
+      .dc {
+        position: absolute;
+        border-radius: 50%;
+        z-index: 1;
+        opacity: 0.4;
+      }
+      .dc1 {
+        width: 350px;
+        height: 350px;
+        top: -120px;
+        right: -80px;
+        border: 2px solid var(--primary-teal);
+        animation: p 4s ease-in-out infinite;
+      }
+      .dc2 {
+        width: 280px;
+        height: 280px;
+        bottom: -100px;
+        left: -60px;
+        border: 2px solid var(--accent-gold);
+        animation: p 4s ease-in-out infinite 1s;
+      }
+      @keyframes p {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.4;
+        }
+        50% {
+          transform: scale(1.03);
+          opacity: 0.6;
+        }
+      }
+      .geo-shield {
+        position: absolute;
+        bottom: 10%;
+        right: 10%;
+        font-size: 160px;
+        color: rgba(0, 191, 166, 0.05);
+        z-index: 1;
+        animation: fl 6s ease-in-out infinite;
+      }
+      @keyframes fl {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+      }
+      .ca {
+        position: absolute;
+        z-index: 5;
+      }
+      .ca.tl {
+        top: 0;
+        left: 0;
+        width: 120px;
+        height: 120px;
+        border-top: 3px solid var(--primary-teal);
+        border-left: 3px solid var(--primary-teal);
+      }
+      .ca.br {
+        bottom: 0;
+        right: 0;
+        width: 120px;
+        height: 120px;
+        border-bottom: 3px solid var(--accent-gold);
+        border-right: 3px solid var(--accent-gold);
+      }
+      .wrap {
+        position: relative;
+        z-index: 10;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        padding: 40px 100px;
+      }
+      .hdr {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 10px;
+        animation: fd 0.8s ease-out;
+      }
+      @keyframes fd {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 24px;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 191, 166, 0.15),
+          rgba(0, 191, 166, 0.05)
+        );
+        border: 1px solid rgba(0, 191, 166, 0.4);
+        border-radius: 50px;
+      }
+      .badge i {
+        color: var(--primary-teal);
+        font-size: 18px;
+      }
+      .badge span {
+        font-family: "Outfit", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--primary-teal);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      .ttl {
+        text-align: center;
+        margin-bottom: 10px;
+        animation: fu 0.8s ease-out 0.2s both;
+      }
+      @keyframes fu {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .ttl h1 {
+        font-family: "Outfit", sans-serif;
+        font-size: 52px;
+        font-weight: 900;
+        color: #fff;
+        line-height: 1.2;
+      }
+      .hl {
+        color: var(--accent-gold);
+        text-shadow: 0 0 30px rgba(255, 193, 7, 0.4);
+      }
+      .mc {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 30px;
+      }
+      .summary {
+        max-width: 700px;
+        text-align: center;
+        animation: fu 0.8s ease-out 0.4s both;
+      }
+      .summary p {
+        font-size: 18px;
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.8;
+      }
+      .summary strong {
+        color: #fff;
+        font-weight: 600;
+      }
+      .cta-grid {
+        display: flex;
+        gap: 30px;
+        animation: fu 0.8s ease-out 0.6s both;
+      }
+      .cta-card {
+        width: 280px;
+        padding: 28px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(10px);
+        text-align: center;
+        transition:
+          transform 0.3s,
+          border-color 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+      .cta-card:hover {
+        transform: translateY(-5px);
+      }
+      .cta-card:nth-child(1) {
+        background: linear-gradient(
+          160deg,
+          rgba(0, 191, 166, 0.1),
+          rgba(255, 255, 255, 0.02)
+        );
+      }
+      .cta-card:nth-child(1):hover {
+        border-color: rgba(0, 191, 166, 0.3);
+      }
+      .cta-card:nth-child(1)::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          var(--primary-teal),
+          var(--accent-gold)
+        );
+      }
+      .cta-card:nth-child(2) {
+        background: linear-gradient(
+          160deg,
+          rgba(255, 193, 7, 0.1),
+          rgba(255, 255, 255, 0.02)
+        );
+      }
+      .cta-card:nth-child(2):hover {
+        border-color: rgba(255, 193, 7, 0.3);
+      }
+      .cta-card:nth-child(2)::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          var(--accent-gold),
+          var(--primary-teal)
+        );
+      }
+      .cta-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin: 0 auto 16px;
+      }
+      .cta-card:nth-child(1) .cta-icon {
+        background: linear-gradient(
+          135deg,
+          rgba(0, 191, 166, 0.15),
+          rgba(0, 191, 166, 0.05)
+        );
+        border: 1px solid rgba(0, 191, 166, 0.3);
+      }
+      .cta-card:nth-child(1) .cta-icon i {
+        font-size: 24px;
+        color: var(--primary-teal);
+      }
+      .cta-card:nth-child(2) .cta-icon {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 193, 7, 0.15),
+          rgba(255, 193, 7, 0.05)
+        );
+        border: 1px solid rgba(255, 193, 7, 0.3);
+      }
+      .cta-card:nth-child(2) .cta-icon i {
+        font-size: 24px;
+        color: var(--accent-gold);
+      }
+      .cta-title {
+        font-family: "Outfit", sans-serif;
+        font-size: 17px;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 8px;
+      }
+      .cta-desc {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.55);
+        line-height: 1.6;
+      }
+      .source {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 20px;
+        background: rgba(255, 193, 7, 0.08);
+        border: 1px solid rgba(255, 193, 7, 0.2);
+        border-radius: 30px;
+        animation: fu 0.8s ease-out 0.8s both;
+      }
+      .source i {
+        color: var(--accent-gold);
+        font-size: 14px;
+      }
+      .source span {
+        font-size: 13px;
+        color: var(--accent-gold);
+        font-weight: 600;
+      }
+      .thanks {
+        font-family: "Outfit", sans-serif;
+        font-size: 28px;
+        font-weight: 800;
+        color: var(--primary-teal);
+        margin-top: 15px;
+        animation: fu 0.8s ease-out 1s both;
+        text-shadow: 0 0 30px rgba(0, 191, 166, 0.3);
+      }
+      .ft {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        margin-top: auto;
+        animation: fi 0.8s ease-out 1s both;
+      }
+      @keyframes fi {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .fl {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.4);
+      }
+      .fl i {
+        color: var(--primary-teal);
+        margin-right: 8px;
+      }
+      .pi {
+        font-family: "Outfit", sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .pi span {
+        color: var(--accent-gold);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide">
+      <div class="mesh"></div>
+      <div class="grid"></div>
+      <div class="dc dc1"></div>
+      <div class="dc dc2"></div>
+      <div class="geo-shield"><i class="fas fa-user-shield"></i></div>
+      <div class="ca tl"></div>
+      <div class="ca br"></div>
+      <div class="wrap">
+        <div class="hdr">
+          <div class="badge">
+            <i class="fas fa-heart"></i><span>Penutup</span>
+          </div>
+        </div>
+        <div class="ttl">
+          <h1>Mari Jadi Orang Tua yang <span class="hl">"Connected"</span></h1>
+        </div>
+        <div class="mc">
+          <div class="summary">
+            <p>
+              Keamanan siber anak dimulai dari
+              <strong>pemahaman orang tua</strong> terhadap istilah dan
+              mekanisme digital. Jadilah orang tua yang melek teknologi demi
+              masa depan anak.
+            </p>
+          </div>
+          <div class="cta-grid">
+            <div class="cta-card">
+              <div class="cta-icon">
+                <i class="fas fa-mobile-screen-button"></i>
+              </div>
+              <div class="cta-title">Cek Gadget Berkala</div>
+              <div class="cta-desc">
+                Periksa gadget anak secara berkala, lihat aplikasi yang
+                digunakan, dan pantau aktivitas online mereka.
+              </div>
+            </div>
+            <div class="cta-card">
+              <div class="cta-icon"><i class="fas fa-comments"></i></div>
+              <div class="cta-title">Komunikasi Terbuka</div>
+              <div class="cta-desc">
+                Bangun komunikasi terbuka agar anak berani melapor jika terjadi
+                sesuatu yang tidak nyaman di dunia digital.
+              </div>
+            </div>
+          </div>
+          <div class="source">
+            <i class="fas fa-globe"></i><span>tunasdigital.id/orang-tua</span>
+          </div>
+          <div class="thanks">Terima Kasih 🙏</div>
+        </div>
+        <div class="ft">
+          <div class="fl">
+            <i class="fas fa-shield-halved"></i> Kamus Digital Parenting — Tim
+            IT YPI Al Azhar
+          </div>
+          <div>
+            <span class="pi">Slide <span>08</span> / 08</span>
+          </div>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="navigateToPrev()">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+      </div>
+    </div>
+    <script>
+      const c = 8,
+        t = 8;
+      function navigateToPrev() {
+        if (c > 1) window.location.href = "slide-" + (c - 1) + ".html";
+      }
+      function navigateToNext() {
+        if (c < t) window.location.href = "slide-" + (c + 1) + ".html";
+      }
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") navigateToPrev();
+        if (e.key === "ArrowRight") navigateToNext();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Bahaya Digital 1 - Slide 6</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-navy: #1a3a6b;
+        --primary-teal: #00bfa6;
+        --accent-gold: #ffc107;
+        --dark-bg: #0a1628;
+        --darker-bg: #060d1a;
+        --danger-red: #ef5350;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background-color: var(--darker-bg);
+        font-family: "Plus Jakarta Sans", sans-serif;
+        overflow: hidden;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .slide-container {
+        width: 100vw;
+        height: 100vh;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(
+          135deg,
+          var(--dark-bg) 0%,
+          #1a0a0a 50%,
+          #0a1a30 100%
+        );
+      }
+      .nav-buttons {
+        position: fixed;
+        top: 50%;
+        left: 0;
+        width: 100%;
+        transform: translateY(-50%);
+        display: flex;
+        justify-content: space-between;
+        padding: 0 40px;
+        z-index: 100;
+        pointer-events: none;
+      }
+      .nav-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(10px);
+        border: 2px solid var(--primary-teal);
+        color: var(--primary-teal);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        pointer-events: auto;
+        box-shadow: 0 4px 12px rgba(0, 191, 166, 0.2);
+      }
+      .nav-btn:hover {
+        background: var(--primary-teal);
+        color: white;
+        transform: scale(1.1);
+      }
+      .mesh-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        overflow: hidden;
+      }
+      .mesh-bg::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background:
+          radial-gradient(
+            ellipse at 30% 30%,
+            rgba(239, 83, 80, 0.15) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            ellipse at 70% 70%,
+            rgba(26, 58, 107, 0.2) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            ellipse at 50% 50%,
+            rgba(255, 193, 7, 0.06) 0%,
+            transparent 40%
+          );
+        animation: meshMove 20s ease-in-out infinite;
+      }
+      @keyframes meshMove {
+        0%,
+        100% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+        33% {
+          transform: translate(2%, 2%) rotate(1deg);
+        }
+        66% {
+          transform: translate(-1%, 1%) rotate(-1deg);
+        }
+      }
+      .grid-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image:
+          linear-gradient(rgba(239, 83, 80, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(239, 83, 80, 0.03) 1px, transparent 1px);
+        background-size: 60px 60px;
+        z-index: 1;
+      }
+      .deco-circle {
+        position: absolute;
+        border-radius: 50%;
+        z-index: 1;
+        opacity: 0.3;
+      }
+      .deco-circle-1 {
+        width: 400px;
+        height: 400px;
+        top: -150px;
+        right: -100px;
+        border: 2px solid var(--danger-red);
+        animation: pulse 4s ease-in-out infinite;
+      }
+      .deco-circle-2 {
+        width: 300px;
+        height: 300px;
+        bottom: -100px;
+        left: -80px;
+        border: 2px solid var(--accent-gold);
+        animation: pulse 4s ease-in-out infinite 1s;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.3;
+        }
+        50% {
+          transform: scale(1.03);
+          opacity: 0.5;
+        }
+      }
+      .corner-accent {
+        position: absolute;
+        z-index: 5;
+      }
+      .corner-accent.top-left {
+        top: 0;
+        left: 0;
+        width: 120px;
+        height: 120px;
+        border-top: 3px solid var(--danger-red);
+        border-left: 3px solid var(--danger-red);
+      }
+      .corner-accent.bottom-right {
+        bottom: 0;
+        right: 0;
+        width: 120px;
+        height: 120px;
+        border-bottom: 3px solid var(--accent-gold);
+        border-right: 3px solid var(--accent-gold);
+      }
+      .content-wrapper {
+        position: relative;
+        z-index: 10;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        padding: 40px 100px;
+      }
+      .header {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 8px;
+        animation: fadeInDown 0.8s ease-out;
+      }
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .header-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 24px;
+        background: linear-gradient(
+          135deg,
+          rgba(239, 83, 80, 0.2),
+          rgba(239, 83, 80, 0.05)
+        );
+        border: 1px solid rgba(239, 83, 80, 0.5);
+        border-radius: 50px;
+      }
+      .header-badge i {
+        color: var(--danger-red);
+        font-size: 18px;
+      }
+      .header-badge span {
+        font-family: "Outfit", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--danger-red);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      .main-title {
+        text-align: center;
+        margin-bottom: 12px;
+        animation: fadeInUp 0.8s ease-out 0.2s both;
+      }
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .main-title h1 {
+        font-family: "Outfit", sans-serif;
+        font-size: 42px;
+        font-weight: 800;
+        color: white;
+        line-height: 1.2;
+        letter-spacing: -1px;
+      }
+      .highlight-word {
+        position: relative;
+        display: inline-block;
+        color: var(--danger-red);
+        text-shadow: 0 0 30px rgba(239, 83, 80, 0.4);
+      }
+      .main-content {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: stretch;
+        gap: 40px;
+        padding: 10px 0;
+      }
+      .danger-card {
+        flex: 1;
+        max-width: 500px;
+        background: linear-gradient(
+          160deg,
+          rgba(239, 83, 80, 0.08) 0%,
+          rgba(255, 255, 255, 0.02) 100%
+        );
+        border-radius: 24px;
+        padding: 40px;
+        border: 1px solid rgba(239, 83, 80, 0.15);
+        backdrop-filter: blur(10px);
+        position: relative;
+        overflow: hidden;
+        transition:
+          transform 0.3s ease,
+          border-color 0.3s ease;
+      }
+      .danger-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(239, 83, 80, 0.4);
+      }
+      .danger-card:nth-child(1) {
+        animation: fadeInUp 0.8s ease-out 0.3s both;
+      }
+      .danger-card:nth-child(2) {
+        animation: fadeInUp 0.8s ease-out 0.5s both;
+      }
+      .danger-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(
+          90deg,
+          var(--danger-red),
+          var(--accent-gold)
+        );
+      }
+      .danger-icon-wrap {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+      .danger-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(
+          135deg,
+          rgba(239, 83, 80, 0.2),
+          rgba(239, 83, 80, 0.05)
+        );
+        border: 1px solid rgba(239, 83, 80, 0.3);
+      }
+      .danger-icon i {
+        font-size: 28px;
+        color: var(--danger-red);
+      }
+      .danger-warn-badge {
+        font-family: "Outfit", sans-serif;
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--danger-red);
+        padding: 5px 12px;
+        background: rgba(239, 83, 80, 0.1);
+        border: 1px solid rgba(239, 83, 80, 0.3);
+        border-radius: 20px;
+        letter-spacing: 1px;
+      }
+      .danger-name {
+        font-family: "Outfit", sans-serif;
+        font-size: 26px;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 6px;
+      }
+      .danger-subtitle {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.4);
+        margin-bottom: 16px;
+        font-style: italic;
+      }
+      .danger-desc {
+        font-size: 15px;
+        color: rgba(255, 255, 255, 0.65);
+        line-height: 1.8;
+        margin-bottom: 22px;
+      }
+      .danger-sign {
+        padding: 16px 20px;
+        border-radius: 14px;
+        background: linear-gradient(
+          135deg,
+          rgba(255, 193, 7, 0.1),
+          rgba(255, 193, 7, 0.02)
+        );
+        border: 1px solid rgba(255, 193, 7, 0.2);
+      }
+      .danger-sign-label {
+        font-family: "Outfit", sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 8px;
+        color: var(--accent-gold);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .danger-sign p {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.6);
+        line-height: 1.6;
+      }
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 15px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        margin-top: auto;
+        animation: fadeIn 0.8s ease-out 0.8s both;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .footer-left {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.4);
+      }
+      .footer-left i {
+        color: var(--primary-teal);
+        margin-right: 8px;
+      }
+      .page-indicator {
+        font-family: "Outfit", sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .page-indicator span {
+        color: var(--accent-gold);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="mesh-bg"></div>
+      <div class="grid-overlay"></div>
+      <div class="deco-circle deco-circle-1"></div>
+      <div class="deco-circle deco-circle-2"></div>
+      <div class="corner-accent top-left"></div>
+      <div class="corner-accent bottom-right"></div>
+
+      <div class="content-wrapper">
+        <div class="header">
+          <div class="header-badge">
+            <i class="fas fa-triangle-exclamation"></i>
+            <span>Pilar 4 — Bahaya Digital</span>
+          </div>
+        </div>
+        <div class="main-title">
+          <h1>
+            Ancaman Serius:
+            <span class="highlight-word">Grooming & Cyberbullying</span>
+          </h1>
+        </div>
+
+        <div class="main-content">
+          <div class="danger-card">
+            <div class="danger-icon-wrap">
+              <div class="danger-icon">
+                <i class="fas fa-masks-theater"></i>
+              </div>
+              <span class="danger-warn-badge">⚠️ BAHAYA</span>
+            </div>
+            <div class="danger-name">Grooming</div>
+            <div class="danger-subtitle">Pencabulan Terencana</div>
+            <div class="danger-desc">
+              Upaya orang dewasa membangun kepercayaan dengan anak secara
+              bertahap untuk tujuan manipulasi atau pelecehan seksual.
+            </div>
+            <div class="danger-sign">
+              <div class="danger-sign-label">
+                <i class="fas fa-search"></i> Tanda-Tanda
+              </div>
+              <p>
+                Anak menerima
+                <strong style="color: white">hadiah dari orang asing</strong>
+                secara online, atau diminta mengirimkan foto pribadi oleh
+                seseorang yang baru dikenal.
+              </p>
+            </div>
+          </div>
+
+          <div class="danger-card">
+            <div class="danger-icon-wrap">
+              <div class="danger-icon">
+                <i class="fas fa-comment-slash"></i>
+              </div>
+              <span class="danger-warn-badge">⚠️ BAHAYA</span>
+            </div>
+            <div class="danger-name">Cyberbullying</div>
+            <div class="danger-subtitle">Perundungan Siber</div>
+            <div class="danger-desc">
+              Perundungan lewat media digital seperti komentar jahat, penyebaran
+              aib, ancaman, atau pengucilan secara online.
+            </div>
+            <div class="danger-sign">
+              <div class="danger-sign-label">
+                <i class="fas fa-search"></i> Tanda-Tanda
+              </div>
+              <p>
+                Anak tiba-tiba
+                <strong style="color: white">murung, takut membuka HP</strong>,
+                menarik diri dari pergaulan, atau prestasi menurun drastis.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer">
+          <div class="footer-left">
+            <i class="fas fa-shield-halved"></i> Kamus Digital Parenting — Tim
+            IT YPI Al Azhar
+          </div>
+          <div class="footer-right">
+            <span class="page-indicator">Slide <span>06</span> / 08</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="navigateToPrev()">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="nav-btn" onclick="navigateToNext()">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+    <script>
+      const currentSlide = 6,
+        totalSlides = 8;
+      function navigateToPrev() {
+        if (currentSlide > 1)
+          window.location.href = "slide-" + (currentSlide - 1) + ".html";
+      }
+      function navigateToNext() {
+        if (currentSlide < totalSlides)
+          window.location.href = "slide-" + (currentSlide + 1) + ".html";
+      }
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") navigateToPrev();
+        if (e.key === "ArrowRight") navigateToNext();
+      });
+    </script>
+  </body>
+</html>

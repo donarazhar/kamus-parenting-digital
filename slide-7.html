@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1.0" name="viewport" />
+    <title>Bahaya Digital 2 - Slide 7</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-navy: #1a3a6b;
+        --primary-teal: #00bfa6;
+        --accent-gold: #ffc107;
+        --dark-bg: #0a1628;
+        --darker-bg: #060d1a;
+        --danger: #ef5350;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--darker-bg);
+        font-family: "Plus Jakarta Sans", sans-serif;
+        overflow: hidden;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .slide {
+        width: 100vw;
+        height: 100vh;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(135deg, var(--dark-bg), #1a0a0a, #0a1a30);
+      }
+      .nav-buttons {
+        position: fixed;
+        top: 50%;
+        left: 0;
+        width: 100%;
+        transform: translateY(-50%);
+        display: flex;
+        justify-content: space-between;
+        padding: 0 40px;
+        z-index: 100;
+        pointer-events: none;
+      }
+      .nav-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(10px);
+        border: 2px solid var(--primary-teal);
+        color: var(--primary-teal);
+        cursor: pointer;
+        transition: all 0.3s;
+        pointer-events: auto;
+        box-shadow: 0 4px 12px rgba(0, 191, 166, 0.2);
+      }
+      .nav-btn:hover {
+        background: var(--primary-teal);
+        color: #fff;
+        transform: scale(1.1);
+      }
+      .mesh {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+      }
+      .mesh::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background:
+          radial-gradient(
+            ellipse at 30% 30%,
+            rgba(239, 83, 80, 0.15),
+            transparent 50%
+          ),
+          radial-gradient(
+            ellipse at 70% 70%,
+            rgba(26, 58, 107, 0.2),
+            transparent 50%
+          );
+        animation: m 20s ease-in-out infinite;
+      }
+      @keyframes m {
+        0%,
+        100% {
+          transform: translate(0) rotate(0);
+        }
+        33% {
+          transform: translate(2%, 2%) rotate(1deg);
+        }
+        66% {
+          transform: translate(-1%, 1%) rotate(-1deg);
+        }
+      }
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(239, 83, 80, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(239, 83, 80, 0.03) 1px, transparent 1px);
+        background-size: 60px 60px;
+        z-index: 1;
+      }
+      .dc {
+        position: absolute;
+        border-radius: 50%;
+        z-index: 1;
+        opacity: 0.3;
+      }
+      .dc1 {
+        width: 400px;
+        height: 400px;
+        top: -150px;
+        right: -100px;
+        border: 2px solid var(--danger);
+        animation: p 4s ease-in-out infinite;
+      }
+      .dc2 {
+        width: 300px;
+        height: 300px;
+        bottom: -100px;
+        left: -80px;
+        border: 2px solid var(--accent-gold);
+        animation: p 4s ease-in-out infinite 1s;
+      }
+      @keyframes p {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.3;
+        }
+        50% {
+          transform: scale(1.03);
+          opacity: 0.5;
+        }
+      }
+      .ca {
+        position: absolute;
+        z-index: 5;
+      }
+      .ca.tl {
+        top: 0;
+        left: 0;
+        width: 120px;
+        height: 120px;
+        border-top: 3px solid var(--danger);
+        border-left: 3px solid var(--danger);
+      }
+      .ca.br {
+        bottom: 0;
+        right: 0;
+        width: 120px;
+        height: 120px;
+        border-bottom: 3px solid var(--accent-gold);
+        border-right: 3px solid var(--accent-gold);
+      }
+      .wrap {
+        position: relative;
+        z-index: 10;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        padding: 40px 100px;
+      }
+      .hdr {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 8px;
+        animation: fd 0.8s ease-out;
+      }
+      @keyframes fd {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 24px;
+        background: linear-gradient(
+          135deg,
+          rgba(239, 83, 80, 0.2),
+          rgba(239, 83, 80, 0.05)
+        );
+        border: 1px solid rgba(239, 83, 80, 0.5);
+        border-radius: 50px;
+      }
+      .badge i {
+        color: var(--danger);
+        font-size: 18px;
+      }
+      .badge span {
+        font-family: "Outfit", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--danger);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      .ttl {
+        text-align: center;
+        margin-bottom: 12px;
+        animation: fu 0.8s ease-out 0.2s both;
+      }
+      @keyframes fu {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .ttl h1 {
+        font-family: "Outfit", sans-serif;
+        font-size: 42px;
+        font-weight: 800;
+        color: #fff;
+        line-height: 1.2;
+      }
+      .hl {
+        color: var(--danger);
+        text-shadow: 0 0 30px rgba(239, 83, 80, 0.4);
+      }
+      .mc {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .layout {
+        max-width: 900px;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        animation: fu 0.8s ease-out 0.4s both;
+      }
+      .row {
+        display: flex;
+        gap: 30px;
+        align-items: stretch;
+      }
+      .card1 {
+        flex: 1;
+        background: linear-gradient(
+          160deg,
+          rgba(239, 83, 80, 0.08),
+          rgba(255, 255, 255, 0.02)
+        );
+        border-radius: 20px;
+        padding: 35px;
+        border: 1px solid rgba(239, 83, 80, 0.15);
+        backdrop-filter: blur(10px);
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.3s;
+      }
+      .card1:hover {
+        transform: translateY(-3px);
+      }
+      .card1::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, var(--danger), var(--accent-gold));
+      }
+      .iw {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+      .ic {
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(
+          135deg,
+          rgba(239, 83, 80, 0.2),
+          rgba(239, 83, 80, 0.05)
+        );
+        border: 1px solid rgba(239, 83, 80, 0.3);
+      }
+      .ic i {
+        font-size: 28px;
+        color: var(--danger);
+      }
+      .wb {
+        font-family: "Outfit", sans-serif;
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--danger);
+        padding: 5px 12px;
+        background: rgba(239, 83, 80, 0.1);
+        border: 1px solid rgba(239, 83, 80, 0.3);
+        border-radius: 20px;
+        letter-spacing: 1px;
+      }
+      .nm {
+        font-family: "Outfit", sans-serif;
+        font-size: 28px;
+        font-weight: 800;
+        color: #fff;
+        margin-bottom: 6px;
+      }
+      .st {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.4);
+        margin-bottom: 16px;
+        font-style: italic;
+      }
+      .ds {
+        font-size: 15px;
+        color: rgba(255, 255, 255, 0.65);
+        line-height: 1.8;
+      }
+      .card2 {
+        flex: 1;
+        background: linear-gradient(
+          160deg,
+          rgba(255, 167, 38, 0.08),
+          rgba(255, 255, 255, 0.02)
+        );
+        border-radius: 20px;
+        padding: 35px;
+        border: 1px solid rgba(255, 167, 38, 0.15);
+        backdrop-filter: blur(10px);
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.3s;
+      }
+      .card2:hover {
+        transform: translateY(-3px);
+      }
+      .card2::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: linear-gradient(90deg, var(--accent-gold), #ff7043);
+      }
+      .mt {
+        font-family: "Outfit", sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--accent-gold);
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .ml {
+        list-style: none;
+      }
+      .ml li {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.6);
+        line-height: 1.6;
+        padding: 8px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .ml li:last-child {
+        border-bottom: none;
+      }
+      .ml li i {
+        color: #ff7043;
+        font-size: 12px;
+        margin-top: 5px;
+        flex-shrink: 0;
+      }
+      .ebar {
+        background: linear-gradient(
+          135deg,
+          rgba(0, 191, 166, 0.1),
+          rgba(0, 191, 166, 0.03)
+        );
+        border: 1px solid rgba(0, 191, 166, 0.2);
+        border-radius: 16px;
+        padding: 24px 30px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .ei {
+        width: 50px;
+        height: 50px;
+        border-radius: 14px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(
+          135deg,
+          rgba(0, 191, 166, 0.2),
+          rgba(0, 191, 166, 0.05)
+        );
+        border: 1px solid rgba(0, 191, 166, 0.3);
+        flex-shrink: 0;
+      }
+      .ei i {
+        font-size: 22px;
+        color: var(--primary-teal);
+      }
+      .el {
+        font-family: "Outfit", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--primary-teal);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 6px;
+      }
+      .et {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.6);
+        line-height: 1.6;
+      }
+      .ft {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 15px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        margin-top: auto;
+        animation: fi 0.8s ease-out 0.8s both;
+      }
+      @keyframes fi {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .fl {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.4);
+      }
+      .fl i {
+        color: var(--primary-teal);
+        margin-right: 8px;
+      }
+      .pi {
+        font-family: "Outfit", sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .pi span {
+        color: var(--accent-gold);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide">
+      <div class="mesh"></div>
+      <div class="grid"></div>
+      <div class="dc dc1"></div>
+      <div class="dc dc2"></div>
+      <div class="ca tl"></div>
+      <div class="ca br"></div>
+      <div class="wrap">
+        <div class="hdr">
+          <div class="badge">
+            <i class="fas fa-triangle-exclamation"></i
+            ><span>Pilar 4 — Bahaya Digital</span>
+          </div>
+        </div>
+        <div class="ttl">
+          <h1>
+            Ancaman Serius: Kejahatan Data <span class="hl">(Phishing)</span>
+          </h1>
+        </div>
+        <div class="mc">
+          <div class="layout">
+            <div class="row">
+              <div class="card1">
+                <div class="iw">
+                  <div class="ic"><i class="fas fa-fish"></i></div>
+                  <span class="wb">⚠️ BAHAYA</span>
+                </div>
+                <div class="nm">Phishing / Scam</div>
+                <div class="st">Penipuan Online</div>
+                <div class="ds">
+                  Penipuan online melalui
+                  <strong style="color: #fff">link palsu</strong> yang bertujuan
+                  mencuri data pribadi seperti password, data kartu, dan
+                  informasi sensitif lainnya.
+                </div>
+              </div>
+              <div class="card2">
+                <div class="mt">
+                  <i class="fas fa-crosshairs"></i> Modus Operandi
+                </div>
+                <ul class="ml">
+                  <li>
+                    <i class="fas fa-circle"></i> Mengirimkan link hadiah atau
+                    voucher game gratis
+                  </li>
+                  <li>
+                    <i class="fas fa-circle"></i> Peringatan keamanan palsu dari
+                    "platform resmi"
+                  </li>
+                  <li>
+                    <i class="fas fa-circle"></i> Pesan menang undian atau
+                    giveaway palsu
+                  </li>
+                  <li>
+                    <i class="fas fa-circle"></i> Link login palsu menyerupai
+                    situs asli
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="ebar">
+              <div class="ei"><i class="fas fa-graduation-cap"></i></div>
+              <div>
+                <div class="el">Edukasi ke Anak</div>
+                <div class="et">
+                  Jangan pernah klik link aneh yang menjanjikan
+                  <strong style="color: #fff">hadiah instan</strong>. Selalu
+                  <strong style="color: #fff">verifikasi sumber link</strong>
+                  sebelum membukanya. Biasakan bertanya ke orang tua.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ft">
+          <div class="fl">
+            <i class="fas fa-shield-halved"></i> Kamus Digital Parenting — Tim
+            IT YPI Al Azhar
+          </div>
+          <div>
+            <span class="pi">Slide <span>07</span> / 08</span>
+          </div>
+        </div>
+      </div>
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="navigateToPrev()">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="nav-btn" onclick="navigateToNext()">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+    <script>
+      const c = 7,
+        t = 8;
+      function navigateToPrev() {
+        if (c > 1) window.location.href = "slide-" + (c - 1) + ".html";
+      }
+      function navigateToNext() {
+        if (c < t) window.location.href = "slide-" + (c + 1) + ".html";
+      }
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") navigateToPrev();
+        if (e.key === "ArrowRight") navigateToNext();
+      });
+    </script>
+  </body>
+</html>

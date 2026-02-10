@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Komunikasi & Privasi - Slide 5</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary-navy: #1a3a6b;
+        --primary-teal: #00bfa6;
+        --accent-gold: #ffc107;
+        --dark-bg: #0a1628;
+        --darker-bg: #060d1a;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background-color: var(--darker-bg);
+        font-family: "Plus Jakarta Sans", sans-serif;
+        overflow: hidden;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .slide-container {
+        width: 100vw;
+        height: 100vh;
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(
+          135deg,
+          var(--dark-bg) 0%,
+          #0e1f3d 50%,
+          #0a1a30 100%
+        );
+      }
+      .nav-buttons {
+        position: fixed;
+        top: 50%;
+        left: 0;
+        width: 100%;
+        transform: translateY(-50%);
+        display: flex;
+        justify-content: space-between;
+        padding: 0 40px;
+        z-index: 100;
+        pointer-events: none;
+      }
+      .nav-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(10px);
+        border: 2px solid var(--primary-teal);
+        color: var(--primary-teal);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        pointer-events: auto;
+        box-shadow: 0 4px 12px rgba(0, 191, 166, 0.2);
+      }
+      .nav-btn:hover {
+        background: var(--primary-teal);
+        color: white;
+        transform: scale(1.1);
+      }
+      .mesh-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        overflow: hidden;
+      }
+      .mesh-bg::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background:
+          radial-gradient(
+            ellipse at 30% 30%,
+            rgba(26, 58, 107, 0.25) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            ellipse at 70% 70%,
+            rgba(102, 187, 106, 0.1) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            ellipse at 50% 50%,
+            rgba(255, 193, 7, 0.06) 0%,
+            transparent 40%
+          );
+        animation: meshMove 20s ease-in-out infinite;
+      }
+      @keyframes meshMove {
+        0%,
+        100% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+        33% {
+          transform: translate(2%, 2%) rotate(1deg);
+        }
+        66% {
+          transform: translate(-1%, 1%) rotate(-1deg);
+        }
+      }
+      .grid-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image:
+          linear-gradient(rgba(0, 191, 166, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 191, 166, 0.03) 1px, transparent 1px);
+        background-size: 60px 60px;
+        z-index: 1;
+      }
+      .deco-circle {
+        position: absolute;
+        border-radius: 50%;
+        z-index: 1;
+        opacity: 0.4;
+      }
+      .deco-circle-1 {
+        width: 400px;
+        height: 400px;
+        top: -150px;
+        right: -100px;
+        border: 2px solid #66bb6a;
+        animation: pulse 4s ease-in-out infinite;
+      }
+      .deco-circle-2 {
+        width: 300px;
+        height: 300px;
+        bottom: -100px;
+        left: -80px;
+        border: 2px solid var(--accent-gold);
+        animation: pulse 4s ease-in-out infinite 1s;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+          opacity: 0.4;
+        }
+        50% {
+          transform: scale(1.03);
+          opacity: 0.6;
+        }
+      }
+      .corner-accent {
+        position: absolute;
+        z-index: 5;
+      }
+      .corner-accent.top-left {
+        top: 0;
+        left: 0;
+        width: 120px;
+        height: 120px;
+        border-top: 3px solid var(--primary-teal);
+        border-left: 3px solid var(--primary-teal);
+      }
+      .corner-accent.bottom-right {
+        bottom: 0;
+        right: 0;
+        width: 120px;
+        height: 120px;
+        border-bottom: 3px solid var(--accent-gold);
+        border-right: 3px solid var(--accent-gold);
+      }
+      .content-wrapper {
+        position: relative;
+        z-index: 10;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        padding: 40px 100px;
+      }
+      .header {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 8px;
+        animation: fadeInDown 0.8s ease-out;
+      }
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .header-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 24px;
+        background: linear-gradient(
+          135deg,
+          rgba(102, 187, 106, 0.15),
+          rgba(102, 187, 106, 0.05)
+        );
+        border: 1px solid rgba(102, 187, 106, 0.4);
+        border-radius: 50px;
+      }
+      .header-badge i {
+        color: #66bb6a;
+        font-size: 18px;
+      }
+      .header-badge span {
+        font-family: "Outfit", sans-serif;
+        font-size: 14px;
+        font-weight: 700;
+        color: #66bb6a;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      .main-title {
+        text-align: center;
+        margin-bottom: 12px;
+        animation: fadeInUp 0.8s ease-out 0.2s both;
+      }
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .main-title h1 {
+        font-family: "Outfit", sans-serif;
+        font-size: 42px;
+        font-weight: 800;
+        color: white;
+        line-height: 1.2;
+        letter-spacing: -1px;
+      }
+      .highlight-word {
+        position: relative;
+        display: inline-block;
+        color: #66bb6a;
+        text-shadow: 0 0 30px rgba(102, 187, 106, 0.4);
+      }
+      .main-content {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: stretch;
+        gap: 30px;
+        padding: 10px 0;
+      }
+      .term-card {
+        flex: 1;
+        max-width: 340px;
+        background: linear-gradient(
+          160deg,
+          rgba(26, 58, 107, 0.2) 0%,
+          rgba(255, 255, 255, 0.02) 100%
+        );
+        border-radius: 20px;
+        padding: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(10px);
+        position: relative;
+        overflow: hidden;
+        transition:
+          transform 0.3s ease,
+          border-color 0.3s ease;
+      }
+      .term-card:hover {
+        transform: translateY(-5px);
+        border-color: rgba(102, 187, 106, 0.3);
+      }
+      .term-card:nth-child(1) {
+        animation: fadeInUp 0.8s ease-out 0.3s both;
+      }
+      .term-card:nth-child(2) {
+        animation: fadeInUp 0.8s ease-out 0.45s both;
+      }
+      .term-card:nth-child(3) {
+        animation: fadeInUp 0.8s ease-out 0.6s both;
+      }
+      .term-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 3px;
+      }
+      .term-card:nth-child(1)::before {
+        background: linear-gradient(90deg, #ef5350, #ff7043);
+      }
+      .term-card:nth-child(2)::before {
+        background: linear-gradient(90deg, #ab47bc, #7e57c2);
+      }
+      .term-card:nth-child(3)::before {
+        background: linear-gradient(90deg, #ffa726, #ff7043);
+      }
+      .term-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 14px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-bottom: 18px;
+      }
+      .term-card:nth-child(1) .term-icon {
+        background: linear-gradient(
+          135deg,
+          rgba(239, 83, 80, 0.15),
+          rgba(239, 83, 80, 0.05)
+        );
+        border: 1px solid rgba(239, 83, 80, 0.3);
+      }
+      .term-card:nth-child(1) .term-icon i {
+        color: #ef5350;
+        font-size: 24px;
+      }
+      .term-card:nth-child(2) .term-icon {
+        background: linear-gradient(
+          135deg,
+          rgba(171, 71, 188, 0.15),
+          rgba(171, 71, 188, 0.05)
+        );
+        border: 1px solid rgba(171, 71, 188, 0.3);
+      }
+      .term-card:nth-child(2) .term-icon i {
+        color: #ab47bc;
+        font-size: 24px;
+      }
+      .term-card:nth-child(3) .term-icon {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 167, 38, 0.15),
+          rgba(255, 167, 38, 0.05)
+        );
+        border: 1px solid rgba(255, 167, 38, 0.3);
+      }
+      .term-card:nth-child(3) .term-icon i {
+        color: #ffa726;
+        font-size: 24px;
+      }
+      .term-name {
+        font-family: "Outfit", sans-serif;
+        font-size: 22px;
+        font-weight: 800;
+        color: white;
+        margin-bottom: 6px;
+      }
+      .term-subtitle {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.4);
+        margin-bottom: 14px;
+        font-style: italic;
+      }
+      .term-desc {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.65);
+        line-height: 1.7;
+        margin-bottom: 16px;
+      }
+      .term-alert {
+        padding: 12px 16px;
+        border-radius: 10px;
+        background: linear-gradient(
+          135deg,
+          rgba(239, 83, 80, 0.08),
+          rgba(239, 83, 80, 0.02)
+        );
+        border-left: 3px solid #ef5350;
+      }
+      .term-alert.rule {
+        background: linear-gradient(
+          135deg,
+          rgba(255, 167, 38, 0.08),
+          rgba(255, 167, 38, 0.02)
+        );
+        border-left-color: #ffa726;
+      }
+      .term-alert.insight {
+        background: linear-gradient(
+          135deg,
+          rgba(171, 71, 188, 0.08),
+          rgba(171, 71, 188, 0.02)
+        );
+        border-left-color: #ab47bc;
+      }
+      .term-alert-label {
+        font-family: "Outfit", sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 4px;
+        color: #ef5350;
+      }
+      .term-alert.rule .term-alert-label {
+        color: #ffa726;
+      }
+      .term-alert.insight .term-alert-label {
+        color: #ab47bc;
+      }
+      .term-alert p {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.55);
+        line-height: 1.5;
+      }
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 15px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        margin-top: auto;
+        animation: fadeIn 0.8s ease-out 0.8s both;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .footer-left {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.4);
+      }
+      .footer-left i {
+        color: var(--primary-teal);
+        margin-right: 8px;
+      }
+      .page-indicator {
+        font-family: "Outfit", sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .page-indicator span {
+        color: var(--accent-gold);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="slide-container">
+      <div class="mesh-bg"></div>
+      <div class="grid-overlay"></div>
+      <div class="deco-circle deco-circle-1"></div>
+      <div class="deco-circle deco-circle-2"></div>
+      <div class="corner-accent top-left"></div>
+      <div class="corner-accent bottom-right"></div>
+
+      <div class="content-wrapper">
+        <div class="header">
+          <div class="header-badge">
+            <i class="fas fa-comments"></i>
+            <span>Pilar 3 — Komunikasi & Privasi</span>
+          </div>
+        </div>
+        <div class="main-title">
+          <h1>
+            Mengelola <span class="highlight-word">Interaksi & Privasi</span>
+          </h1>
+        </div>
+
+        <div class="main-content">
+          <div class="term-card">
+            <div class="term-icon"><i class="fas fa-envelope"></i></div>
+            <div class="term-name">DM</div>
+            <div class="term-subtitle">Direct Message — Pesan Pribadi</div>
+            <div class="term-desc">
+              Pesan jalur pribadi yang dikirim langsung antar pengguna tanpa
+              bisa dilihat publik.
+            </div>
+            <div class="term-alert">
+              <div class="term-alert-label">
+                <i
+                  class="fas fa-exclamation-circle"
+                  style="margin-right: 5px"
+                ></i>
+                Bahaya
+              </div>
+              <p>
+                Predator sering menggunakan DM untuk mendekati anak. Ingatkan
+                anak untuk
+                <strong style="color: white">tidak membalas orang asing</strong
+                >.
+              </p>
+            </div>
+          </div>
+
+          <div class="term-card">
+            <div class="term-icon"><i class="fas fa-user-secret"></i></div>
+            <div class="term-name">Second Account</div>
+            <div class="term-subtitle">Akun Alternatif / Finsta</div>
+            <div class="term-desc">
+              Akun alternatif yang digunakan anak untuk berekspresi lebih bebas
+              tanpa pengawasan.
+            </div>
+            <div class="term-alert insight">
+              <div class="term-alert-label">
+                <i class="fas fa-eye" style="margin-right: 5px"></i> Pahami
+              </div>
+              <p>
+                Apa yang ditampilkan di akun utama mungkin hanya pencitraan.
+                <strong style="color: white">Jati diri asli</strong> mungkin ada
+                di akun kedua.
+              </p>
+            </div>
+          </div>
+
+          <div class="term-card">
+            <div class="term-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="term-name">Tag & Share Location</div>
+            <div class="term-subtitle">Menandai Orang & Lokasi</div>
+            <div class="term-desc">
+              Menandai orang lain dalam postingan atau membagikan lokasi terkini
+              secara real-time.
+            </div>
+            <div class="term-alert rule">
+              <div class="term-alert-label">
+                <i class="fas fa-ban" style="margin-right: 5px"></i> Aturan
+                Tegas
+              </div>
+              <p>
+                Larang melakukan tag lokasi
+                <strong style="color: white">rumah atau sekolah</strong> secara
+                real-time demi keamanan.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer">
+          <div class="footer-left">
+            <i class="fas fa-shield-halved"></i> Kamus Digital Parenting — Tim
+            IT YPI Al Azhar
+          </div>
+          <div class="footer-right">
+            <span class="page-indicator">Slide <span>05</span> / 08</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button class="nav-btn" onclick="navigateToPrev()">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="nav-btn" onclick="navigateToNext()">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+    <script>
+      const currentSlide = 5,
+        totalSlides = 8;
+      function navigateToPrev() {
+        if (currentSlide > 1)
+          window.location.href = "slide-" + (currentSlide - 1) + ".html";
+      }
+      function navigateToNext() {
+        if (currentSlide < totalSlides)
+          window.location.href = "slide-" + (currentSlide + 1) + ".html";
+      }
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") navigateToPrev();
+        if (e.key === "ArrowRight") navigateToNext();
+      });
+    </script>
+  </body>
+</html>
